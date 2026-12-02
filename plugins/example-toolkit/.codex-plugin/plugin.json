@@ -1,0 +1,11 @@
+{
+  "name": "example-toolkit",
+  "version": "0.1.0",
+  "description": "Демонстрационный плагин с одним примером Hello, world!",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Example Toolkit",
+    "shortDescription": "Первый скилл Hello, world!"
+  },
+  "mcpServers": "./mcp.codex.json"
+}

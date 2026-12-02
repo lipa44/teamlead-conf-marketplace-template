@@ -1,0 +1,11 @@
+{
+  "version": "2",
+  "plugins": [
+    {
+      "id": "example-toolkit",
+      "displayName": "Example Toolkit",
+      "description": "Демонстрационный плагин с одним примером Hello, world!",
+      "source": "../plugins/example-toolkit"
+    }
+  ]
+}

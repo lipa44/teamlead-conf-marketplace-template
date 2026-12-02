@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "greeting-demo": {
+      "command": "node",
+      "args": [
+        "./scripts/greeting-server.mjs"
+      ],
+      "env": {
+        "HELLO_NAME": "World"
+      },
+      "cwd": "."
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "teamlead-conf-marketplace-template",
+  "interface": {
+    "displayName": "TeamLead Conf Marketplace Template"
+  },
+  "plugins": [
+    {
+      "name": "example-toolkit",
+      "source": {
+        "source": "local",
+        "path": "./plugins/example-toolkit"
+      },
+      "policy": {
+        "installation": "AVAILABLE"
+      }
+    }
+  ]
+}

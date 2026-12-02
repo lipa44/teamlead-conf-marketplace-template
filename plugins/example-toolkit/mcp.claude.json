@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "greeting-demo": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/scripts/greeting-server.mjs"
+      ],
+      "env": {
+        "HELLO_NAME": "${user_config.hello_name}"
+      }
+    }
+  }
+}

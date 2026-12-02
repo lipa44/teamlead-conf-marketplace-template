@@ -1,0 +1,21 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": [
+    "./plugins/example-toolkit/skills"
+  ],
+  "mcp": {
+    "servers": {
+      "greeting-demo": {
+        "type": "local",
+        "command": [
+          "node",
+          "./plugins/example-toolkit/scripts/greeting-server.mjs"
+        ],
+        "cwd": ".",
+        "environment": {
+          "HELLO_NAME": "TeamLead"
+        }
+      }
+    }
+  }
+}

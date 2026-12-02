@@ -1,0 +1,20 @@
+{
+  "name": "example-toolkit",
+  "version": "0.1.0",
+  "description": "Демонстрационный плагин с одним примером Hello, world!",
+  "mcpServers": {
+    "greeting-demo": {
+      "type": "local",
+      "command": "node",
+      "args": [
+        "./scripts/greeting-server.mjs"
+      ],
+      "env": {
+        "HELLO_NAME": "World"
+      },
+      "tools": [
+        "greet"
+      ]
+    }
+  }
+}

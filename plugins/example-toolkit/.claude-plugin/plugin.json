@@ -1,0 +1,17 @@
+{
+  "name": "example-toolkit",
+  "version": "0.1.0",
+  "description": "Демонстрационный плагин с одним примером Hello, world!",
+  "mcpServers": "./mcp.claude.json",
+  "userConfig": {
+    "hello_name": {
+      "type": "string",
+      "title": "Имя для приветствия",
+      "description": "Имя, которое появится в ответе инструмента greet.",
+      "required": true
+    }
+  },
+  "author": {
+    "name": "Mikhail Libchenko"
+  }
+}

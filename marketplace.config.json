@@ -1,0 +1,8 @@
+{
+  "marketplace": {
+    "name": "teamlead-conf-marketplace-template",
+    "displayName": "TeamLead Conf Marketplace Template",
+    "owner": "Mikhail Libchenko",
+    "description": "Шаблон маркетплейса плагинов для TeamLead Conf."
+  }
+}
