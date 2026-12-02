@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hello, world!"
+  short_description: "Первый пример на языке программирования"
+  default_prompt: "Покажи Hello, world! на Python."
