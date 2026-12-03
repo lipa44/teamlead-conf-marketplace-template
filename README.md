@@ -1,38 +1,38 @@
 # Маркетплейс TeamLead Conf
 
-В шаблоне один пакет `example-toolkit`. Скилл `hello-world` показывает первую программу на выбранном языке, а локальный MCP-инструмент `greet` возвращает приветствие. В Claude Code и Cursor IDE плагин запрашивает имя для приветствия.
+В маркетплейсе один плагин `example-toolkit`. Его скилл `hello-world` показывает первую программу на выбранном языке, а MCP-инструмент `greet` возвращает приветствие. Claude Code и Cursor IDE запрашивают имя для приветствия при установке.
 
 [Создать свой маркетплейс](docs/maintainers/getting-started.md)
 
-## Попробовать
+## Подключение
 
-| Клиент | Источник каталога |
+| Клиент | Способ подключения |
 | --- | --- |
-| [Claude Code](docs/platforms/claude/README.md#claude-code) | GitHub |
-| [Cowork](docs/platforms/claude/README.md#cowork) | GitHub |
-| [Codex CLI](docs/platforms/codex/README.md) | GitHub |
-| [Cursor IDE](docs/platforms/cursor/README.md) | GitHub |
-| [GitHub Copilot CLI](docs/platforms/copilot/README.md) | GitHub |
-| [Kimi Code CLI](docs/platforms/kimi/README.md) | Raw JSON на GitHub |
+| [Claude Code](docs/platforms/claude/README.md#claude-code) | Репозиторий GitHub |
+| [Cowork](docs/platforms/claude/README.md#cowork) | Репозиторий GitHub |
+| [Codex CLI](docs/platforms/codex/README.md) | Репозиторий GitHub |
+| [Cursor IDE](docs/platforms/cursor/README.md) | Репозиторий GitHub |
+| [GitHub Copilot CLI](docs/platforms/copilot/README.md) | Репозиторий GitHub |
+| [Kimi Code CLI](docs/platforms/kimi/README.md) | Raw URL каталога на GitHub |
 | [OpenCode V1](docs/platforms/opencode/README.md) | Скиллы из Git через адаптер |
 
-**Запрос для проверки скилла**
+## Проверка скилла
 
 ```text
 Используй скилл hello-world и покажи Hello, world! на Python.
 ```
 
-**Запрос после подключения MCP**
+## Проверка MCP
+
+Для запуска MCP-сервера нужен Node.js 20+ в `PATH`. Подключите MCP по инструкции для клиента и отправьте запрос.
 
 ```text
 Вызови MCP-инструмент greet и покажи ответ сервера.
 ```
 
-Для MCP нужен Node.js 20+ в `PATH`. Сервер запускается локально и получает имя из конфигурации клиента.
-
 ## Структура
 
-- Каталоги `.agents/plugins/`, `.claude-plugin/`, `.cursor-plugin/` и `.kimi-plugin/` ссылаются на [один пакет](plugins/example-toolkit/).
-- В пакете лежат общие [`SKILL.md`](plugins/example-toolkit/skills/hello-world/SKILL.md) и [сервер MCP](plugins/example-toolkit/scripts/greeting-server.mjs). Клиентские манифесты описывают, как их загрузить.
+- Каталоги `.agents/plugins/`, `.claude-plugin/`, `.cursor-plugin/` и `.kimi-plugin/` описывают один плагин `example-toolkit`.
+- Папка [`plugins/example-toolkit/`](plugins/example-toolkit/) содержит общий [скилл](plugins/example-toolkit/skills/hello-world/SKILL.md), [MCP-сервер](plugins/example-toolkit/scripts/greeting-server.mjs) и манифесты плагина. Корневой [`kimi.plugin.json`](kimi.plugin.json) использует тот же скилл и сервер.
 - [Адаптер OpenCode V1](.opencode-plugin/marketplace-plugin.ts) загружает скиллы из Git.
-- [`marketplace.config.json`](marketplace.config.json) задаёт параметры каталога. [`scripts/sync_marketplace.py`](scripts/sync_marketplace.py) собирает каталоги из этих параметров и манифестов пакетов.
+- [`scripts/sync_marketplace.py`](scripts/sync_marketplace.py) собирает каталоги из [`marketplace.config.json`](marketplace.config.json) и манифестов плагинов.

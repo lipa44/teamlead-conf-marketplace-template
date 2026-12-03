@@ -1,10 +1,10 @@
 # OpenCode V1
 
-Адаптер при запуске OpenCode подтягивает скиллы из Git и регистрирует их через `skills.paths`. Пример проверен на OpenCode 1.19.6. Для загрузки используются Git и `curl`.
-
 ## Подключение
 
-Скачайте адаптер и готовую конфигурацию из GitHub.
+Для подключения нужны Git и `curl`. Пример проверен на OpenCode 1.19.6.
+
+Скачайте адаптер и его конфигурацию с GitHub.
 
 ```sh
 teamlead_opencode_dir="${XDG_CONFIG_HOME:-$HOME/.config}/opencode/teamlead-conf"
@@ -15,22 +15,24 @@ curl -fsSL https://raw.githubusercontent.com/lipa44/teamlead-conf-marketplace-te
   -o "$teamlead_opencode_dir/opencode-v1.json"
 ```
 
-Проверьте, что в списке есть `hello-world`.
+## Проверка скилла
+
+Проверьте, что `hello-world` появился в списке скиллов.
 
 ```sh
 OPENCODE_CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}/opencode/teamlead-conf/opencode-v1.json" opencode debug skill
 ```
 
-Из каталога своего проекта запустите сеанс с тем же конфигом и попросите использовать `hello-world`.
+Из каталога проекта запустите OpenCode V1 с той же конфигурацией и отправьте [запрос для проверки скилла](../../../README.md#проверка-скилла).
 
 ```sh
 OPENCODE_CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}/opencode/teamlead-conf/opencode-v1.json" opencode
 ```
 
-## Обновление из Git
+## Конфигурация адаптера
 
-[Конфигурация](../../../.opencode-plugin/opencode-v1.json) передаёт [адаптеру](../../../.opencode-plugin/marketplace-plugin.ts) URL репозитория и путь к скиллам внутри него. Адаптер получает скиллы из Git при первом запуске и обновляет кэш через fast-forward при следующих запусках. При недоступности Git используется последняя полученная версия.
+[Конфигурация](../../../.opencode-plugin/opencode-v1.json) задаёт Git-адрес репозитория и пути к папкам со скиллами. [Адаптер](../../../.opencode-plugin/marketplace-plugin.ts) загружает скиллы и регистрирует их через `skills.paths`. [Плагины OpenCode V1](https://opencode.ai/v1/docs/plugins/) · [Хук конфигурации](https://github.com/anomalyco/opencode/blob/v1.19.6/packages/opencode/src/plugin/index.ts#L244-L253) · [Скиллы OpenCode V1](https://opencode.ai/v1/docs/skills/)
 
-Если изменился сам адаптер или список источников, повторите команды скачивания.
+## Обновление
 
-[Плагины OpenCode V1](https://opencode.ai/v1/docs/plugins/) · [Хук конфигурации](https://github.com/anomalyco/opencode/blob/v1.19.6/packages/opencode/src/plugin/index.ts#L244-L253) · [Скиллы OpenCode V1](https://opencode.ai/v1/docs/skills/)
+При первом запуске адаптер загружает скиллы из Git, при следующих обновляет их через fast-forward. При недоступности Git используется последняя полученная версия. Если изменился адаптер или список источников, повторите команды скачивания.

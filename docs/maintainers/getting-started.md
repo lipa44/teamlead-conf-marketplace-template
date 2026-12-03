@@ -3,27 +3,31 @@
 ## Каталог и первый скилл
 
 1. Создайте форк репозитория через **Fork**.
-2. Настройте [`marketplace.config.json`](../../marketplace.config.json). Поле `name` принимает до 64 строчных латинских букв и цифр с дефисами между словами. Claude Code, Codex и Copilot CLI используют его после `@` при установке. Например, для каталога `team-platform-marketplace` и пакета `example-toolkit` идентификатор будет `example-toolkit@team-platform-marketplace`.
-3. Начните со [скилла `hello-world`](../../plugins/example-toolkit/skills/hello-world/SKILL.md). У скилла есть папка, `SKILL.md` с совпадающим `name` и `description`, по которому клиент решает, когда загрузить скилл.
-4. Пересоберите каталоги. Для пересборки нужен Python 3.9+.
+2. Настройте [`marketplace.config.json`](../../marketplace.config.json). Имя каталога в поле `name` состоит из строчных латинских букв и цифр с дефисами между словами, до 64 символов. Claude Code, Codex CLI и GitHub Copilot CLI используют его после `@`, как в `example-toolkit@teamlead-conf-marketplace-template`.
+3. Начните со [скилла `hello-world`](../../plugins/example-toolkit/skills/hello-world/SKILL.md). Имя папки совпадает с полем `name` в `SKILL.md`. Поле `description` описывает, когда применять скилл.
+4. Обновите адреса источников для [Kimi Code CLI и OpenCode V1](#источники-в-форке).
+5. Пересоберите каталоги. Для пересборки нужен Python 3.9+.
 
 ```sh
 python3 scripts/sync_marketplace.py
 python3 scripts/sync_marketplace.py --check
 ```
 
-Скрипт сверяет метаданные пакетов и проверяет наличие скиллов. Он полностью пересобирает четыре каталога из конфигурации и манифестов. Опубликуйте изменения в форке и подключите его как Git-источник по [инструкции для клиента](../../README.md#попробовать). Проверьте вызов скилла и MCP-инструмента, если он входит в пакет.
+Скрипт сверяет метаданные плагинов, проверяет наличие скиллов и пересобирает четыре каталога. Опубликуйте изменения в форке. Подключите форк по [инструкции для клиента](../../README.md#подключение) и выполните указанные там проверки.
 
 ## Состав пакета
 
-- Для второго пакета используйте структуру [`example-toolkit`](../../plugins/example-toolkit/). В манифестах пакета синхронизируйте `name`, `version` и `description`. Имя пакета совпадает с именем папки. Перед выпуском новой версии обновите манифесты, затем пересоберите каталоги.
-- В [конфигурации OpenCode V1](../../.opencode-plugin/opencode-v1.json) поле `repositories[].url` задаёт Git-адрес. В форке укажите его Git-адрес и используйте Raw URL адаптера и конфигурации из форка. `subpaths` перечисляет папки скиллов внутри Git-репозитория.
-- Kimi читает каталог по Raw URL. Корневой [`kimi.plugin.json`](../../kimi.plugin.json) описывает `example-toolkit` этого репозитория. Его `name`, `version` и `description` совпадают с метаданными пакета. В `marketplace.kimiSources` в [конфигурации](../../marketplace.config.json) указаны GitHub-источники пакетов. Для форка адрес `example-toolkit` должен вести на ветку этого форка. Пакеты из других репозиториев поставляются с манифестом Kimi в их корне. [Источники Kimi](https://www.kimi.com/code/docs/en/kimi-code-cli/customization/plugins#custom-marketplace-json)
+Для нового плагина используйте структуру [`example-toolkit`](../../plugins/example-toolkit/). Имя плагина совпадает с именем папки. Перед выпуском синхронизируйте поля `name`, `version` и `description` во всех манифестах плагина и пересоберите каталоги.
 
-## MCP
+## Источники в форке
 
-Локальный сервер в этом примере поставляется вместе с пакетом. Для одного сервера с пользовательским параметром сравните конфигурации [Claude Code](../platforms/claude/README.md#конфигурация-mcp) и [Cursor](../platforms/cursor/README.md#конфигурация-mcp). Claude Code объявляет поле в `userConfig`. Cursor показывает поле для `${env:HELLO_NAME}`.
+- **Kimi Code CLI.** Каталог содержит ссылку на ветку GitHub. Kimi Code CLI скачивает архив ветки и находит в его корне [`kimi.plugin.json`](../../kimi.plugin.json). В [`marketplace.kimiSources`](../../marketplace.config.json) адрес `example-toolkit` должен вести на ветку форка. Для подключения откройте [JSON-каталог](../../.kimi-plugin/marketplace.json) в форке и возьмите его адрес через **Raw**. Дополнительные плагины можно подключать из отдельных репозиториев с манифестом Kimi в корне. [Формат каталога](https://www.kimi.com/code/docs/en/kimi-code-cli/customization/plugins#custom-marketplace-json) · [Установка плагинов из GitHub](https://www.kimi.com/code/docs/en/kimi-code-cli/customization/plugins#installing-from-github)
+- **OpenCode V1.** В [конфигурации адаптера](../../.opencode-plugin/opencode-v1.json) поле `repositories[].url` задаёт Git-адрес форка, а `subpaths` перечисляет пути к папкам со скиллами. Для подключения используйте Raw URL адаптера и конфигурации из форка.
 
-При добавлении `.mcp.json` в корень пакета учтите порядок загрузки Copilot CLI. Если имя сервера совпадает, этот файл может перекрыть его настройки в `.github/plugin/plugin.json`. [Расположение конфигураций Copilot](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference#file-locations)
+## Конфигурация MCP
 
-Для секретного поля в Claude Code задайте `sensitive: true` в `userConfig`. Храните значения параметров вне репозитория.
+Общий [MCP-сервер](../../plugins/example-toolkit/scripts/greeting-server.mjs) поставляется вместе с плагином. [Claude Code](../platforms/claude/README.md#конфигурация-mcp) запрашивает имя для приветствия через `userConfig`. [Cursor IDE](../platforms/cursor/README.md#конфигурация-mcp) показывает поле для `${env:HELLO_NAME}`.
+
+При добавлении корневого `.mcp.json` в пакет учтите порядок загрузки GitHub Copilot CLI. Если имя сервера совпадает, этот файл может перекрыть его настройки в `.github/plugin/plugin.json`. [Расположение конфигураций](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference#file-locations)
+
+Для секретного поля в Claude Code задайте `sensitive: true` в `userConfig` и храните значение вне репозитория.
