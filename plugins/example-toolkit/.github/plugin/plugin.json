@@ -1,7 +1,7 @@
 {
   "name": "example-toolkit",
-  "version": "0.1.0",
-  "description": "Демонстрационный плагин с одним примером Hello, world!",
+  "version": "0.1.1",
+  "description": "Скилл hello-world и локальный MCP-инструмент greet",
   "mcpServers": {
     "greeting-demo": {
       "type": "local",

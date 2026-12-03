@@ -2,11 +2,11 @@ import { createInterface } from 'node:readline'
 
 const name = process.env.HELLO_NAME?.trim()
 if (!name) {
-  console.error('greeting: set HELLO_NAME to a name before starting the server')
+  console.error('greeting: set HELLO_NAME in the MCP configuration or client environment')
   process.exit(1)
 }
 
-const serverInfo = { name: 'greeting', version: '0.1.0' }
+const serverInfo = { name: 'greeting', version: '0.1.1' }
 const capabilities = { tools: {} }
 const greet = {
   name: 'greet',
