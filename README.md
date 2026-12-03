@@ -1,35 +1,44 @@
-# Шаблон маркетплейса для TeamLead Conf
+# Маркетплейс TeamLead Conf
 
-Стартовый репозиторий с плагином `example-toolkit`. В нём один скилл [`hello-world`](plugins/example-toolkit/skills/hello-world/SKILL.md) и локальный MCP-сервер [`greeting-demo`](plugins/example-toolkit/scripts/greeting-server.mjs).
+В шаблоне один пакет `example-toolkit`. Скилл `hello-world` показывает первую программу на выбранном языке, а локальный MCP-инструмент `greet` возвращает приветствие. В Claude Code и Cursor IDE плагин запрашивает имя для приветствия.
 
-- **Скилл.** Попросите применить `hello-world` и показать первый пример на Python. Плагин использует один и тот же `SKILL.md` для всех клиентов.
-- **MCP.** При настройке в Claude Code или Cursor IDE введите, например, `TeamLead Conf`. Попросите вызвать инструмент `greet`. Ожидаемый результат — `Hello, TeamLead Conf!`. Для MCP нужен Node.js 20+ в `PATH` запускающего клиента. Сервер работает локально, без учётных данных и сетевого доступа.
+[Создать свой маркетплейс](docs/maintainers/getting-started.md)
 
-## Установка
+## Попробовать
 
-Если у вас уже есть локальная копия, откройте инструкцию для своего клиента и выполняйте команды из корня этой копии. После публикации шаблона на GitHub скачайте его так:
+| Клиент | Откуда подключать |
+| --- | --- |
+| [Claude Code](docs/platforms/claude/README.md#claude-code) | GitHub или локальная копия |
+| [Cowork](docs/platforms/claude/README.md#cowork) | GitHub |
+| [Codex](docs/platforms/codex/README.md) | GitHub или локальная копия |
+| [Cursor IDE](docs/platforms/cursor/README.md) | GitHub для формы ввода, локальная копия для скилла |
+| [GitHub Copilot CLI](docs/platforms/copilot/README.md) | GitHub или локальная копия |
+| [Kimi Code CLI](docs/platforms/kimi/README.md) | Локальная копия |
+| [OpenCode](docs/platforms/opencode/README.md) | Локальная копия |
+
+Команды для локальной установки выполняются из корня репозитория.
 
 ```sh
 git clone https://github.com/lipa44/teamlead-conf-marketplace-template.git
 cd teamlead-conf-marketplace-template
 ```
 
-Claude Code, Codex и Copilot CLI также могут подключить каталог напрямую из GitHub. Для импорта в Cowork и проверки формы ввода в Cursor IDE используйте тот же GitHub-репозиторий после публикации.
+**Запрос для проверки скилла**
 
-| Клиент | Инструкция | Что показывает пример |
-| --- | --- | --- |
-| Claude Code | [Установка и настройка](docs/platforms/claude/README.md) | Каталог, плагин и запрос имени через `userConfig` |
-| Codex | [Установка и настройка](docs/platforms/codex/README.md) | Каталог и загрузка MCP из плагина |
-| Cursor | [Установка и настройка](docs/platforms/cursor/README.md) | Каталог и запрос значения `HELLO_NAME` в IDE |
-| GitHub Copilot CLI | [Установка и настройка](docs/platforms/copilot/README.md) | Общий с Claude каталог и отдельные настройки MCP |
-| Kimi Code CLI | [Установка и настройка](docs/platforms/kimi/README.md) | Собственный JSON-каталог и манифест плагина |
-| OpenCode | [Установка и настройка](docs/platforms/opencode/README.md) | Общие скиллы и подключение локального MCP |
+```text
+Используй скилл hello-world и покажи Hello, world! на Python.
+```
 
-## Как устроен шаблон
+**Запрос для проверки MCP**
 
-- Каталоги `.agents/plugins/`, `.claude-plugin/`, `.cursor-plugin/` и `.kimi-plugin/` регистрируют пакеты из `plugins/`.
-- Внутри [`example-toolkit`](plugins/example-toolkit/) лежат клиентские манифесты, общий `skills/` и один исполняемый MCP-сервер. Формат [Agent Skills](https://agentskills.io/specification) определяет структуру `SKILL.md`.
-- Поля `mcpServers` в манифестах [Claude Code](docs/platforms/claude/README.md#конфигурация-mcp) и [Codex](docs/platforms/codex/README.md#конфигурация-и-проверка-mcp) явно указывают на разные конфигурации одного сервера. Это позволяет показать ввод имени в Claude Code и запуск с заданным именем в Codex.
-- [`marketplace.config.json`](marketplace.config.json) задаёт имя и описание маркетплейса. [`scripts/sync_marketplace.py`](scripts/sync_marketplace.py) собирает каталоги и сверяет метаданные пакетов.
+```text
+Вызови MCP-инструмент greet и покажи ответ сервера.
+```
 
-Чтобы добавить свои скиллы или завести второй плагин, следуйте [руководству по созданию своего маркетплейса](docs/maintainers/getting-started.md).
+Для MCP нужен Node.js 20+ в `PATH`. Сервер запускается локально и получает имя из конфигурации клиента.
+
+## Структура
+
+- Каталоги `.agents/plugins/`, `.claude-plugin/`, `.cursor-plugin/` и `.kimi-plugin/` ссылаются на [один пакет](plugins/example-toolkit/).
+- В пакете лежат общие [`SKILL.md`](plugins/example-toolkit/skills/hello-world/SKILL.md) и [сервер MCP](plugins/example-toolkit/scripts/greeting-server.mjs). Клиентские манифесты описывают, как их загрузить.
+- [`marketplace.config.json`](marketplace.config.json) задаёт параметры каталога. [`scripts/sync_marketplace.py`](scripts/sync_marketplace.py) собирает каталоги из этих параметров и манифестов пакетов.

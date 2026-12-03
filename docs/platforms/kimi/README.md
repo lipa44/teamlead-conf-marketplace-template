@@ -1,28 +1,25 @@
 # Kimi Code CLI
 
-Из корня локальной копии запустите Kimi. Значение `TeamLead` используется в ответе демонстрационного MCP-сервера. Для запуска сервера понадобится Node.js в `PATH`.
+## Установка
+
+Запустите Kimi из корня локальной копии. В этой команде `TeamLead` — имя для приветствия через MCP.
 
 ```sh
 HELLO_NAME=TeamLead kimi
 ```
 
 1. Выполните `/plugins marketplace ./.kimi-plugin/marketplace.json`.
-2. Во вкладке **Custom** выберите **Example Toolkit**, нажмите Enter и подтвердите установку через **Trust and install**.
-3. Выполните `/reload`, затем `/plugins info example-toolkit`. Проверьте, что пакет включён и каталог `skills` обнаружен.
-4. Вызовите `/skill:example-toolkit:hello-world`. Ожидаемый ответ — `Hello, world!`.
+2. В открывшемся каталоге выберите **Example Toolkit**, нажмите Enter и подтвердите **Trust and install**.
+3. Выполните `/reload`, затем вызовите `/skill:example-toolkit:hello-world`. Ожидаемый ответ — `Hello, world!`.
 
-Локальный пакет можно установить напрямую через `/plugins install ./plugins/example-toolkit`. Этой же командой обновите установленный пакет после обновления локальной копии, затем выполните `/reload`.
+## Проверка MCP
 
-## Локальный MCP
+Сервер выключен по умолчанию. В том же сеансе выполните `/plugins mcp enable example-toolkit greeting` и `/reload`. Убедитесь через `/mcp`, что сервер `plugin-example-toolkit:greeting` подключён, затем попросите вызвать инструмент `greet`. Ожидаемый ответ — `Hello, TeamLead!`.
 
-В сеансе, запущенном командой выше, выполните `/plugins mcp enable example-toolkit greeting`, затем `/reload`. Откройте `/mcp`, проверьте состояние подключения и попросите вызвать инструмент `greet` сервера `plugin-example-toolkit:greeting`. Ожидаемый ответ — `Hello, TeamLead!`.
+Чтобы отключить сервер, выполните `/plugins mcp disable example-toolkit greeting` и `/reload`. [MCP в плагинах Kimi](https://www.kimi.com/code/docs/en/kimi-code-cli/customization/plugins#mcp-servers-in-plugins)
 
-Чтобы отключить пример, выполните `/plugins mcp disable example-toolkit greeting` и `/reload`.
+## Конфигурация и обновление
 
-[Серверы MCP в плагинах Kimi Code CLI](https://www.kimi.com/code/docs/en/kimi-code-cli/customization/plugins#mcp-servers-in-plugins)
+В [каталоге](../../../.kimi-plugin/marketplace.json) локальный `source` разрешается относительно самого файла каталога. [Манифест пакета](../../../plugins/example-toolkit/.kimi-plugin/plugin.json) задаёт путь к скиллам и команду запуска MCP.
 
-## Раздача своего каталога
-
-В локальном [marketplace.json](../../../.kimi-plugin/marketplace.json) поле `source` содержит путь относительно самого каталога. Для своего каталога по HTTPS можно опубликовать ZIP-архив пакета и указать прямую ссылку на архив. В корне архива должны находиться [.kimi-plugin/plugin.json](../../../plugins/example-toolkit/.kimi-plugin/plugin.json) и остальные файлы пакета.
-
-[Документация Kimi Code CLI](https://www.kimi.com/code/docs/en/kimi-code-cli/customization/plugins#custom-marketplace-json)
+Команда `/plugins install ./plugins/example-toolkit` устанавливает пакет напрямую и обновляет его после обновления локального клона. Выполните `/reload`, чтобы применить изменения. [Установка и источники Kimi](https://www.kimi.com/code/docs/en/kimi-code-cli/customization/plugins#custom-marketplace-json)
