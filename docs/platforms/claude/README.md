@@ -9,13 +9,6 @@ claude plugin marketplace add https://github.com/lipa44/teamlead-conf-marketplac
 claude
 ```
 
-Для установки из локальной копии запустите следующие команды из её корня.
-
-```sh
-claude plugin marketplace add ./
-claude
-```
-
 В сеансе выполните `/plugin install example-toolkit@teamlead-conf-marketplace-template`. Выберите **Install for you** и введите `Ada` в поле **Имя для приветствия**. Если диалог параметров не открылся, перейдите в **/plugin → Installed → example-toolkit → Configure options**. Там же можно изменить имя. [Настройка плагинов](https://code.claude.com/docs/en/plugins/install#manage-installed-plugins)
 
 Примените изменения через `/reload-plugins` или откройте новый сеанс. Вызовите `/example-toolkit:hello-world` для проверки скилла. В `/mcp` виден статус сервера. Попросите вызвать `greet` и проверьте ответ `Hello, Ada!`.

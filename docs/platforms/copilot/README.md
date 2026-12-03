@@ -7,13 +7,6 @@ copilot plugin marketplace add https://github.com/lipa44/teamlead-conf-marketpla
 copilot plugin install example-toolkit@teamlead-conf-marketplace-template
 ```
 
-Команды для локальной копии запускаются из её корня.
-
-```sh
-copilot plugin marketplace add "$PWD"
-copilot plugin install example-toolkit@teamlead-conf-marketplace-template
-```
-
 Запустите `copilot` и вызовите `/example-toolkit/hello-world`. Попросите вызвать `greet` через MCP и проверьте ответ `Hello, World!`. [Вызов скиллов](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#agent-skills-reference)
 
 ## Конфигурация MCP

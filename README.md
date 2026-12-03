@@ -6,22 +6,15 @@
 
 ## Попробовать
 
-| Клиент | Откуда подключать |
+| Клиент | Подключение из Git |
 | --- | --- |
-| [Claude Code](docs/platforms/claude/README.md#claude-code) | GitHub или локальная копия |
+| [Claude Code](docs/platforms/claude/README.md#claude-code) | GitHub |
 | [Cowork](docs/platforms/claude/README.md#cowork) | GitHub |
-| [Codex](docs/platforms/codex/README.md) | GitHub или локальная копия |
-| [Cursor IDE](docs/platforms/cursor/README.md) | GitHub для формы ввода, локальная копия для скилла |
-| [GitHub Copilot CLI](docs/platforms/copilot/README.md) | GitHub или локальная копия |
-| [Kimi Code CLI](docs/platforms/kimi/README.md) | Локальная копия |
+| [Codex CLI](docs/platforms/codex/README.md) | GitHub |
+| [Cursor IDE](docs/platforms/cursor/README.md) | GitHub |
+| [GitHub Copilot CLI](docs/platforms/copilot/README.md) | GitHub |
+| [Kimi Code CLI](docs/platforms/kimi/README.md) | Установка из этого репозитория недоступна |
 | [OpenCode V1](docs/platforms/opencode/README.md) | Git через адаптер скиллов |
-
-Команды для локальной установки выполняются из корня репозитория.
-
-```sh
-git clone https://github.com/lipa44/teamlead-conf-marketplace-template.git
-cd teamlead-conf-marketplace-template
-```
 
 **Запрос для проверки скилла**
 

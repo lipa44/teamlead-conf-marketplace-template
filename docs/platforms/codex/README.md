@@ -1,4 +1,4 @@
-# Codex
+# Codex CLI
 
 ## Установка
 
@@ -7,18 +7,7 @@ codex plugin marketplace add https://github.com/lipa44/teamlead-conf-marketplace
 codex plugin add example-toolkit@teamlead-conf-marketplace-template
 ```
 
-Команды для локальной копии запускаются из её корня.
-
-```sh
-codex plugin marketplace add .
-codex plugin add example-toolkit@teamlead-conf-marketplace-template
-```
-
 Запустите `codex`. Введите `$`, выберите `hello-world` и отправьте запрос. В новом сеансе `/mcp` покажет `greeting-demo`. Попросите вызвать `greet` и проверьте ответ `Hello, World!`. [Команды CLI](https://learn.chatgpt.com/docs/developer-commands?surface=cli#codex-plugin)
-
-## Настольное приложение
-
-Откройте локальный репозиторий в настольном Codex. В **Plugins** выберите каталог **TeamLead Conf Marketplace Template** и установите `example-toolkit`. После добавления каталога в репозиторий перезапустите приложение, чтобы обновить список источников. [Локальные каталоги Codex](https://developers.openai.com/plugins/build/plugins#build-your-own-curated-plugin-list)
 
 ## Конфигурация MCP
 
