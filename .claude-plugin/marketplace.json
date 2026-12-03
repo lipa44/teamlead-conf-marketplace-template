@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "example-toolkit",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "Скилл hello-world и локальный MCP-инструмент greet",
       "source": "./plugins/example-toolkit"
     }

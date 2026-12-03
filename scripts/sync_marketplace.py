@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerate local marketplace catalogs from the starter's plugin manifests."""
+"""Regenerate marketplace catalogs from the starter's plugin manifests."""
 
 import argparse
 import json
@@ -12,7 +12,6 @@ NATIVE_MANIFESTS = (
     ".claude-plugin/plugin.json",
     ".codex-plugin/plugin.json",
     ".cursor-plugin/plugin.json",
-    ".kimi-plugin/plugin.json",
     ".github/plugin/plugin.json",
 )
 IDENTITY_FIELDS = ("name", "version", "description")
@@ -60,8 +59,14 @@ def build_catalogs(settings, plugins):
     owner = {"name": settings["owner"]}
     description = settings["description"]
     kimi_sources = settings.get("kimiSources", {})
-    require(set(kimi_sources) <= {plugin[0]["name"] for plugin in plugins},
+    identities = {identity["name"]: identity for identity, _ in plugins}
+    require(set(kimi_sources) <= identities.keys(),
             "A kimiSources entry refers to an unknown plugin")
+    kimi_manifest = load_json(ROOT / "kimi.plugin.json")
+    kimi_package = kimi_manifest["name"]
+    require(kimi_package in kimi_sources, "The root Kimi package needs an entry in kimiSources")
+    require(all(kimi_manifest.get(field) == value for field, value in identities[kimi_package].items()),
+            "kimi.plugin.json: name, version or description differs from the plugin manifests")
 
     codex = {"name": name, "interface": {"displayName": settings["displayName"]}, "plugins": []}
     claude = {"name": name, "owner": owner, "metadata": {"description": description}, "plugins": []}
@@ -82,12 +87,14 @@ def build_catalogs(settings, plugins):
             "description": identity["description"],
             "source": directory,
         })
-        kimi["plugins"].append({
-            "id": plugin_name,
-            "displayName": display_name,
-            "description": identity["description"],
-            "source": kimi_sources.get(plugin_name, f"../{directory}"),
-        })
+        if plugin_name in kimi_sources:
+            kimi["plugins"].append({
+                "id": plugin_name,
+                "displayName": display_name,
+                "version": identity["version"],
+                "description": identity["description"],
+                "source": kimi_sources[plugin_name],
+            })
 
     return {
         ".agents/plugins/marketplace.json": codex,

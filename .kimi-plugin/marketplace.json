@@ -4,8 +4,9 @@
     {
       "id": "example-toolkit",
       "displayName": "Example Toolkit",
+      "version": "0.1.2",
       "description": "Скилл hello-world и локальный MCP-инструмент greet",
-      "source": "../plugins/example-toolkit"
+      "source": "https://github.com/lipa44/teamlead-conf-marketplace-template/tree/main"
     }
   ]
 }

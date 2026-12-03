@@ -3,6 +3,9 @@
     "name": "teamlead-conf-marketplace-template",
     "displayName": "TeamLead Conf Marketplace Template",
     "owner": "Mikhail Libchenko",
-    "description": "Шаблон маркетплейса плагинов для TeamLead Conf."
+    "description": "Шаблон маркетплейса плагинов для TeamLead Conf.",
+    "kimiSources": {
+      "example-toolkit": "https://github.com/lipa44/teamlead-conf-marketplace-template/tree/main"
+    }
   }
 }

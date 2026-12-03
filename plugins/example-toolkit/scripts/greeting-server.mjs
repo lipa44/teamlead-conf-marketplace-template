@@ -6,7 +6,7 @@ if (!name) {
   process.exit(1)
 }
 
-const serverInfo = { name: 'greeting', version: '0.1.1' }
+const serverInfo = { name: 'greeting', version: '0.1.2' }
 const capabilities = { tools: {} }
 const greet = {
   name: 'greet',

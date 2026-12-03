@@ -1,8 +1,8 @@
 {
   "name": "example-toolkit",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Скилл hello-world и локальный MCP-инструмент greet",
-  "skills": "./skills/",
+  "skills": "./plugins/example-toolkit/skills/",
   "interface": {
     "displayName": "Example Toolkit",
     "shortDescription": "Hello, world! и локальный MCP"
@@ -13,7 +13,7 @@
       "args": [
         "./scripts/greeting-server.mjs"
       ],
-      "cwd": "./",
+      "cwd": "./plugins/example-toolkit/",
       "enabled": false
     }
   }
