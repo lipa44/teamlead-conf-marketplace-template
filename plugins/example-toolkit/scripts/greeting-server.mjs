@@ -55,12 +55,14 @@ function handleRequest(request) {
   const result = dispatch(id, method, params, usesPerRequestVersion)
   if ('error' in result) return result
 
+  const cacheable = method === 'server/discover' || method === 'tools/list'
   return {
     jsonrpc: '2.0',
     id,
     result: usesPerRequestVersion ? {
       resultType: 'complete',
       ...result,
+      ...(cacheable ? { ttlMs: 0, cacheScope: 'private' } : {}),
       _meta: { 'io.modelcontextprotocol/serverInfo': serverInfo },
     } : result,
   }
