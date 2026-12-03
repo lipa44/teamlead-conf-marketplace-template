@@ -6,14 +6,14 @@
 
 ## Попробовать
 
-| Клиент | Подключение из Git |
+| Клиент | Подключение маркетплейса из Git |
 | --- | --- |
 | [Claude Code](docs/platforms/claude/README.md#claude-code) | GitHub |
 | [Cowork](docs/platforms/claude/README.md#cowork) | GitHub |
 | [Codex CLI](docs/platforms/codex/README.md) | GitHub |
 | [Cursor IDE](docs/platforms/cursor/README.md) | GitHub |
 | [GitHub Copilot CLI](docs/platforms/copilot/README.md) | GitHub |
-| [Kimi Code CLI](docs/platforms/kimi/README.md) | Установка из этого репозитория недоступна |
+| [Kimi Code CLI](docs/platforms/kimi/README.md) | Установка из Git-репозитория недоступна |
 | [OpenCode V1](docs/platforms/opencode/README.md) | Git через адаптер скиллов |
 
 **Запрос для проверки скилла**

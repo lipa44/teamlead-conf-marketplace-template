@@ -18,7 +18,7 @@ python3 scripts/sync_marketplace.py --check
 
 - Для второго пакета используйте структуру [`example-toolkit`](../../plugins/example-toolkit/). Во всех пяти манифестах пакета синхронизируйте `name`, `version` и `description`. Имя пакета совпадает с именем папки. Перед выпуском новой версии обновите манифесты, затем пересоберите каталоги.
 - В [конфигурации OpenCode V1](../../.opencode-plugin/opencode-v1.json) список `repositories` задаёт Git-источники. `subpaths` перечисляет папки скиллов внутри каждого репозитория. При добавлении второго пакета добавьте его папку `skills/` в этот список путей.
-- Для установки через GitHub в Kimi каждый пакет публикуется отдельным репозиторием с манифестом в корне. `marketplace.kimiSources` в [конфигурации](../../marketplace.config.json) связывает имя пакета с URL его репозитория. [Источники Kimi](https://www.kimi.com/code/docs/en/kimi-code-cli/customization/plugins#custom-marketplace-json)
+- Kimi открывает каталог по прямому HTTPS-адресу файла JSON. Для установки пакета из GitHub опубликуйте его отдельным репозиторием с манифестом в корне. `marketplace.kimiSources` в [конфигурации](../../marketplace.config.json) связывает имя пакета с URL этого репозитория. [Источники Kimi](https://www.kimi.com/code/docs/en/kimi-code-cli/customization/plugins#custom-marketplace-json)
 
 ## MCP
 
