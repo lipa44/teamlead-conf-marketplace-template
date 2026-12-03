@@ -1,0 +1,15 @@
+{
+  "plugin": [
+    [
+      "./marketplace-plugin.ts",
+      {
+        "repositories": [
+          {
+            "url": "https://github.com/lipa44/teamlead-conf-marketplace-template.git",
+            "subpaths": ["plugins/example-toolkit/skills"]
+          }
+        ]
+      }
+    ]
+  ]
+}

@@ -14,7 +14,7 @@
 | [Cursor IDE](docs/platforms/cursor/README.md) | GitHub для формы ввода, локальная копия для скилла |
 | [GitHub Copilot CLI](docs/platforms/copilot/README.md) | GitHub или локальная копия |
 | [Kimi Code CLI](docs/platforms/kimi/README.md) | Локальная копия |
-| [OpenCode](docs/platforms/opencode/README.md) | Локальная копия |
+| [OpenCode V1](docs/platforms/opencode/README.md) | Git через адаптер скиллов |
 
 Команды для локальной установки выполняются из корня репозитория.
 
@@ -41,4 +41,5 @@ cd teamlead-conf-marketplace-template
 
 - Каталоги `.agents/plugins/`, `.claude-plugin/`, `.cursor-plugin/` и `.kimi-plugin/` ссылаются на [один пакет](plugins/example-toolkit/).
 - В пакете лежат общие [`SKILL.md`](plugins/example-toolkit/skills/hello-world/SKILL.md) и [сервер MCP](plugins/example-toolkit/scripts/greeting-server.mjs). Клиентские манифесты описывают, как их загрузить.
+- [Адаптер OpenCode V1](.opencode-plugin/marketplace-plugin.ts) загружает скиллы из Git.
 - [`marketplace.config.json`](marketplace.config.json) задаёт параметры каталога. [`scripts/sync_marketplace.py`](scripts/sync_marketplace.py) собирает каталоги из этих параметров и манифестов пакетов.

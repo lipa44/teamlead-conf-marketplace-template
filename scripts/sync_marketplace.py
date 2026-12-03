@@ -4,7 +4,7 @@
 import argparse
 import json
 import re
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -30,25 +30,11 @@ def require(condition, message):
 
 def validate_skills(plugin_dir):
     skills_dir = plugin_dir / "skills"
-    index = load_json(skills_dir / "index.json")["skills"]
-    skills = sorted(path.parent.name for path in skills_dir.glob("*/SKILL.md"))
-    require(skills and sorted(entry["name"] for entry in index) == skills,
-            f"{skills_dir}: index.json must list each skill once")
-    for entry in index:
-        name = entry["name"]
-        skill_dir = skills_dir / name
-        require(SLUG.fullmatch(name) and len(name) <= 64,
-                f"{skill_dir}: invalid skill name")
-        version = entry.get("version")
-        require(isinstance(version, str) and version.strip(),
-                f"{skill_dir}: index version must be a non-empty string")
-        files = entry["files"]
-        require("SKILL.md" in files, f"{skill_dir}: index must include SKILL.md")
-        for file in files:
-            relative = PurePosixPath(file)
-            require(not relative.is_absolute() and ".." not in relative.parts
-                    and (skill_dir / relative).is_file(),
-                    f"{skill_dir}: invalid indexed file {file}")
+    skills = sorted(path.parent for path in skills_dir.glob("*/SKILL.md") if path.is_file())
+    require(skills, f"{skills_dir}: add at least one skill with a SKILL.md file")
+    for skill in skills:
+        require(SLUG.fullmatch(skill.name) and len(skill.name) <= 64,
+                f"{skill}: invalid skill name")
 
 
 def load_plugin(plugin_dir):

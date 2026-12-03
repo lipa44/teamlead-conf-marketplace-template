@@ -1,24 +1,36 @@
-# OpenCode
+# OpenCode V1
 
-## OpenCode V2
+Адаптер при запуске OpenCode подтягивает скиллы из Git и регистрирует их через `skills.paths`. Для подключения нужны OpenCode 1.x, Git и `curl`.
 
-Запустите из корня локальной копии.
+## Подключение
 
-```sh
-opencode
-```
-
-[Конфигурация V2](../../../opencode.json) подключает общий скилл и локальный MCP-сервер. Введите `@hello-world`, чтобы вызвать скилл. Откройте `/mcps` и найдите `greeting-demo`. Когда сервер подключится, попросите вызвать инструмент `greet`. Ожидаемый ответ — `Hello, TeamLead!`.
-
-После запуска сеанса статус MCP можно посмотреть командой `opencode mcp list` из второго терминала в корне репозитория. [Скиллы OpenCode V2](https://opencode.ai/docs/skills/) · [Локальные MCP-серверы](https://opencode.ai/docs/mcp-servers/#local)
-
-## OpenCode V1
-
-[Конфигурация V1](../../../.opencode-plugin/opencode-v1.example.json) подключает `hello-world`. Из корня репозитория проверьте наличие скилла и откройте сеанс.
+Скачайте адаптер и готовую конфигурацию из GitHub.
 
 ```sh
-OPENCODE_DISABLE_PROJECT_CONFIG=1 OPENCODE_CONFIG="$PWD/.opencode-plugin/opencode-v1.example.json" opencode debug skill
-OPENCODE_DISABLE_PROJECT_CONFIG=1 OPENCODE_CONFIG="$PWD/.opencode-plugin/opencode-v1.example.json" opencode
+teamlead_opencode_dir="${XDG_CONFIG_HOME:-$HOME/.config}/opencode/teamlead-conf"
+mkdir -p "$teamlead_opencode_dir" &&
+curl -fsSL https://raw.githubusercontent.com/lipa44/teamlead-conf-marketplace-template/main/.opencode-plugin/marketplace-plugin.ts \
+  -o "$teamlead_opencode_dir/marketplace-plugin.ts" &&
+curl -fsSL https://raw.githubusercontent.com/lipa44/teamlead-conf-marketplace-template/main/.opencode-plugin/opencode-v1.json \
+  -o "$teamlead_opencode_dir/opencode-v1.json"
 ```
 
-В сеансе попросите использовать `hello-world`. [Скиллы OpenCode V1](https://opencode.ai/v1/docs/skills/) · [Чтение конфигурации V1](https://github.com/anomalyco/opencode/blob/v1.19.6/packages/opencode/src/config/config.ts#L2286-L2305)
+Проверьте, что в списке есть `hello-world`.
+
+```sh
+OPENCODE_CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}/opencode/teamlead-conf/opencode-v1.json" opencode debug skill
+```
+
+Из каталога своего проекта запустите сеанс с тем же конфигом и попросите использовать `hello-world`.
+
+```sh
+OPENCODE_CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}/opencode/teamlead-conf/opencode-v1.json" opencode
+```
+
+## Обновление из Git
+
+[Конфигурация](../../../.opencode-plugin/opencode-v1.json) передаёт [адаптеру](../../../.opencode-plugin/marketplace-plugin.ts) URL репозитория и путь к скиллам внутри него. При первом запуске адаптер клонирует репозиторий в кэш OpenCode. При следующих запусках он обновляет клон в режиме fast-forward. При сбое Git или локальных правках OpenCode продолжает использовать доступные скиллы из кэша.
+
+Если изменился сам адаптер или список источников, повторите команды скачивания.
+
+[Плагины OpenCode V1](https://opencode.ai/v1/docs/plugins/) · [Хук конфигурации](https://github.com/anomalyco/opencode/blob/v1.19.6/packages/opencode/src/plugin/index.ts#L1223-L1240) · [Скиллы OpenCode V1](https://opencode.ai/v1/docs/skills/)
