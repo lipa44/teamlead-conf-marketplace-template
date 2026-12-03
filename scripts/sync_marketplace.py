@@ -39,13 +39,9 @@ def validate_skills(plugin_dir):
         skill_dir = skills_dir / name
         require(SLUG.fullmatch(name) and len(name) <= 64,
                 f"{skill_dir}: invalid skill name")
-        lines = (skill_dir / "SKILL.md").read_text(encoding="utf-8").splitlines()
-        require(lines and lines[0] == "---" and "---" in lines[1:],
-                f"{skill_dir}: missing SKILL.md frontmatter")
-        frontmatter = lines[1:lines.index("---", 1)]
-        require(f"name: {name}" in frontmatter
-                and any(line.startswith("description: ") for line in frontmatter),
-                f"{skill_dir}: expected name and description in SKILL.md frontmatter")
+        version = entry.get("version")
+        require(isinstance(version, str) and version.strip(),
+                f"{skill_dir}: index version must be a non-empty string")
         files = entry["files"]
         require("SKILL.md" in files, f"{skill_dir}: index must include SKILL.md")
         for file in files:
@@ -95,7 +91,11 @@ def build_catalogs(settings, plugins):
             "policy": {"installation": "AVAILABLE"},
         })
         claude["plugins"].append({**identity, "source": f"./{directory}"})
-        cursor["plugins"].append({**identity, "source": directory})
+        cursor["plugins"].append({
+            "name": plugin_name,
+            "description": identity["description"],
+            "source": directory,
+        })
         kimi["plugins"].append({
             "id": plugin_name,
             "displayName": display_name,
@@ -129,8 +129,8 @@ def main():
         else:
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(content, encoding="utf-8")
-    require(not stale, "Regenerate catalogs with scripts/sync_marketplace.py: " + ", ".join(stale))
-    print(f"Marketplace catalogs are in sync ({len(plugins)} plugin package(s)).")
+    require(not stale, "Run python3 scripts/sync_marketplace.py to regenerate: " + ", ".join(stale))
+    print("Marketplace catalogs are in sync.")
 
 
 if __name__ == "__main__":
