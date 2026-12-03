@@ -7,7 +7,7 @@ codex plugin marketplace add https://github.com/lipa44/teamlead-conf-marketplace
 codex plugin add example-toolkit@teamlead-conf-marketplace-template
 ```
 
-Запустите `codex`. Введите `$`, выберите `hello-world` и отправьте запрос. В новом сеансе `/mcp` покажет `greeting-demo`. Попросите вызвать `greet` и проверьте ответ `Hello, World!`. [Команды CLI](https://learn.chatgpt.com/docs/developer-commands?surface=cli#codex-plugin)
+Запустите `codex`. Введите `$`, выберите **Hello, world!** (`example-toolkit:hello-world`) и отправьте запрос. В новом сеансе `/mcp` покажет `greeting-demo`. Попросите вызвать `greet` и проверьте ответ `Hello, World!`. [Команды CLI](https://learn.chatgpt.com/docs/developer-commands?surface=cli#codex-plugin)
 
 ## Конфигурация MCP
 

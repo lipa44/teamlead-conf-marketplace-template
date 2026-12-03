@@ -33,10 +33,13 @@ claude plugin marketplace update teamlead-conf-marketplace-template
 claude plugin update example-toolkit@teamlead-conf-marketplace-template
 ```
 
+Откройте новый сеанс после обновления.
+
 ## Cowork
 
 1. Откройте **Cowork → Customize → Plugins → Add → Add marketplace → Add from a repository**.
-2. Укажите `https://github.com/lipa44/teamlead-conf-marketplace-template` и добавьте `example-toolkit`.
-3. В новом сеансе выберите `hello-world` из меню `/`.
+2. Укажите `https://github.com/lipa44/teamlead-conf-marketplace-template`.
+3. Во вкладке **Discover** откройте `example-toolkit` и нажмите **Add**.
+4. В новом сеансе выберите `hello-world` из меню `/`.
 
 Сценарий с запросом имени для MCP показан в Claude Code. [Импорт каталога в Cowork](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)

@@ -1,6 +1,6 @@
 # OpenCode V1
 
-Адаптер при запуске OpenCode подтягивает скиллы из Git и регистрирует их через `skills.paths`. Для подключения нужны OpenCode 1.x, Git и `curl`.
+Адаптер при запуске OpenCode подтягивает скиллы из Git и регистрирует их через `skills.paths`. Пример проверен на OpenCode 1.19.6. Для загрузки используются Git и `curl`.
 
 ## Подключение
 
@@ -33,4 +33,4 @@ OPENCODE_CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}/opencode/teamlead-conf/openco
 
 Если изменился сам адаптер или список источников, повторите команды скачивания.
 
-[Плагины OpenCode V1](https://opencode.ai/v1/docs/plugins/) · [Хук конфигурации](https://github.com/anomalyco/opencode/blob/v1.19.6/packages/opencode/src/plugin/index.ts#L1223-L1240) · [Скиллы OpenCode V1](https://opencode.ai/v1/docs/skills/)
+[Плагины OpenCode V1](https://opencode.ai/v1/docs/plugins/) · [Хук конфигурации](https://github.com/anomalyco/opencode/blob/v1.19.6/packages/opencode/src/plugin/index.ts#L244-L253) · [Скиллы OpenCode V1](https://opencode.ai/v1/docs/skills/)

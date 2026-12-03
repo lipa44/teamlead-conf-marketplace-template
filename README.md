@@ -6,15 +6,15 @@
 
 ## Попробовать
 
-| Клиент | Подключение маркетплейса из Git |
+| Клиент | Источник каталога |
 | --- | --- |
 | [Claude Code](docs/platforms/claude/README.md#claude-code) | GitHub |
 | [Cowork](docs/platforms/claude/README.md#cowork) | GitHub |
 | [Codex CLI](docs/platforms/codex/README.md) | GitHub |
 | [Cursor IDE](docs/platforms/cursor/README.md) | GitHub |
 | [GitHub Copilot CLI](docs/platforms/copilot/README.md) | GitHub |
-| [Kimi Code CLI](docs/platforms/kimi/README.md) | Установка из Git-репозитория недоступна |
-| [OpenCode V1](docs/platforms/opencode/README.md) | Git через адаптер скиллов |
+| [Kimi Code CLI](docs/platforms/kimi/README.md) | Raw JSON на GitHub |
+| [OpenCode V1](docs/platforms/opencode/README.md) | Скиллы из Git через адаптер |
 
 **Запрос для проверки скилла**
 
@@ -22,7 +22,7 @@
 Используй скилл hello-world и покажи Hello, world! на Python.
 ```
 
-**Запрос для проверки MCP**
+**Запрос после подключения MCP**
 
 ```text
 Вызови MCP-инструмент greet и покажи ответ сервера.

@@ -16,9 +16,9 @@ python3 scripts/sync_marketplace.py --check
 
 ## Состав пакета
 
-- Для второго пакета используйте структуру [`example-toolkit`](../../plugins/example-toolkit/). Во всех пяти манифестах пакета синхронизируйте `name`, `version` и `description`. Имя пакета совпадает с именем папки. Перед выпуском новой версии обновите манифесты, затем пересоберите каталоги.
-- В [конфигурации OpenCode V1](../../.opencode-plugin/opencode-v1.json) список `repositories` задаёт Git-источники. `subpaths` перечисляет папки скиллов внутри каждого репозитория. При добавлении второго пакета добавьте его папку `skills/` в этот список путей.
-- Kimi открывает каталог по прямому HTTPS-адресу файла JSON. Для установки пакета из GitHub опубликуйте его отдельным репозиторием с манифестом в корне. `marketplace.kimiSources` в [конфигурации](../../marketplace.config.json) связывает имя пакета с URL этого репозитория. [Источники Kimi](https://www.kimi.com/code/docs/en/kimi-code-cli/customization/plugins#custom-marketplace-json)
+- Для второго пакета используйте структуру [`example-toolkit`](../../plugins/example-toolkit/). В манифестах пакета синхронизируйте `name`, `version` и `description`. Имя пакета совпадает с именем папки. Перед выпуском новой версии обновите манифесты, затем пересоберите каталоги.
+- В [конфигурации OpenCode V1](../../.opencode-plugin/opencode-v1.json) поле `repositories[].url` задаёт Git-адрес. В форке укажите его Git-адрес и используйте Raw URL адаптера и конфигурации из форка. `subpaths` перечисляет папки скиллов внутри Git-репозитория.
+- Kimi читает каталог по Raw URL. Корневой [`kimi.plugin.json`](../../kimi.plugin.json) описывает `example-toolkit` этого репозитория. Его `name`, `version` и `description` совпадают с метаданными пакета. В `marketplace.kimiSources` в [конфигурации](../../marketplace.config.json) указаны GitHub-источники пакетов. Для форка адрес `example-toolkit` должен вести на ветку этого форка. Пакеты из других репозиториев поставляются с манифестом Kimi в их корне. [Источники Kimi](https://www.kimi.com/code/docs/en/kimi-code-cli/customization/plugins#custom-marketplace-json)
 
 ## MCP
 

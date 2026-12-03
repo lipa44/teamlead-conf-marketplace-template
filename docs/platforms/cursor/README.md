@@ -7,7 +7,7 @@
 1. Выполните **Open Customize** из палитры команд.
 2. Откройте **Plugins → Browse Marketplace → Add Marketplace → Import from GitHub**.
 3. Укажите `https://github.com/lipa44/teamlead-conf-marketplace-template` и выберите область **User**.
-4. Найдите `example-toolkit` в **Personal**, нажмите **Install**, введите `Ada` в поле `HELLO_NAME` и сохраните. [Личный импорт](https://forum.cursor.com/t/custom-plugins-removed-from-pro-accounts/177179/4)
+4. Найдите `example-toolkit` в **Personal**, нажмите **Install**, введите `Ada` в поле `HELLO_NAME` и сохраните. [Личный импорт](https://forum.cursor.com/t/custom-plugins-removed-from-pro-accounts/177179)
 5. В новом чате используйте скилл `hello-world`, затем попросите вызвать MCP-инструмент `greet`. Ожидаемый ответ сервера — `Hello, Ada!`.
 
 ## Конфигурация MCP
